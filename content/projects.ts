@@ -25,6 +25,8 @@ export type Project = {
   result: string;
   highlights: string[];
   featured?: boolean;
+  /** Kept in the repo but left out of the site (lists, pages, sitemap). */
+  hidden?: boolean;
   repoUrl?: string;
   demoUrl?: string;
   screenshots?: Screenshot[];
@@ -32,7 +34,7 @@ export type Project = {
   table?: { title: string; columns: string[]; rows: string[][] };
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "teledesk",
     title: "TéléDesk",
@@ -48,7 +50,7 @@ export const projects: Project[] = [
     challenges:
       "Normaliser des sources très différentes (export EDN Alcatel, utilisateurs Unyc, liens FTTH/FTTO par opérateur, NVR/DVR et caméras) vers un même modèle ; éviter les doublons sur des clients déjà saisis ; pouvoir rejouer un import sans risque grâce à un mode Remplacer et un mode test (dry-run) qui n'écrit rien. Côté distribution, empaqueter une interface React et un backend Flask dans un seul .exe Windows sans installation.",
     result:
-      "Un exécutable autonome utilisé en interne, avec détection automatique du type de fichier, anti-doublon, upload des photos d'équipements et rapports CSV/JSON par client. Il a donné naissance à DocsDesk, un second outil sur la même base qui convertit des documents en PDF et les dépose dans la fiche client.",
+      "Un exécutable autonome utilisé en interne, avec détection automatique du type de fichier, anti-doublon, upload des photos d'équipements et rapports CSV/JSON par client.",
     highlights: [
       "4 types d'import : Alcatel-Lucent, Unyc/Centrex, liens fibre, vidéosurveillance",
       "Mode test (dry-run) + mode Remplacer pour des imports rejouables",
@@ -92,6 +94,7 @@ export const projects: Project[] = [
   },
   {
     slug: "floatsniper",
+    hidden: true,
     title: "FloatSniper",
     kind: "Perso",
     featured: true,
@@ -183,6 +186,7 @@ export const projects: Project[] = [
   },
   {
     slug: "openwhisper",
+    hidden: true,
     title: "OpenWhisper",
     kind: "Perso",
     pitch:
@@ -211,6 +215,7 @@ export const projects: Project[] = [
   },
   {
     slug: "polytrack",
+    hidden: true,
     title: "PolyTrack",
     kind: "Perso",
     pitch:
@@ -266,6 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "docsdesk",
+    hidden: true,
     title: "DocsDesk",
     kind: "Pro",
     pitch:
@@ -288,6 +294,7 @@ export const projects: Project[] = [
   },
   {
     slug: "album-photo",
+    hidden: true,
     title: "Album photo",
     kind: "Perso",
     pitch:
@@ -333,6 +340,7 @@ export const projects: Project[] = [
   },
   {
     slug: "studio-landing-pages",
+    hidden: true,
     title: "StudioLandingPages",
     kind: "Perso",
     pitch:
@@ -350,6 +358,7 @@ export const projects: Project[] = [
   },
   {
     slug: "big-five",
+    hidden: true,
     title: "Big Five",
     kind: "Perso",
     pitch:
@@ -384,6 +393,9 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/AdamBellanger/ProjetUniversManCity",
   },
 ];
+
+/** Case studies shown on the site, in display order. */
+export const projects = allProjects.filter((project) => !project.hidden);
 
 const english: Project[] = projects.map((project) => {
   const text = projectsEn[project.slug];

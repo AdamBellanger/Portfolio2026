@@ -52,9 +52,10 @@ export function proxy(request: NextRequest) {
   }
 
   // English URLs use translated segments; send the French ones to them.
-  const legacyEn = pathname.match(/^\/en\/(projets|a-propos)(\/.*)?$/);
+  const legacyEn = pathname.match(/^\/en\/(projets|a-propos|veille)(\/.*)?$/);
   if (legacyEn) {
-    const segment = legacyEn[1] === "projets" ? "projects" : "about";
+    const segments: Record<string, string> = { projets: "projects", "a-propos": "about", veille: "tech-watch" };
+    const segment = segments[legacyEn[1]];
     return redirect(request, `/en/${segment}${legacyEn[2] ?? ""}`, 308);
   }
 

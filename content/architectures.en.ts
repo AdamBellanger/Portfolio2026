@@ -21,7 +21,7 @@ export const architecturesEn: Record<string, Architecture> = {
       [{ label: "Internet", detail: "Wildcard DNS *.adambellanger.pro" }],
       [{ label: "Nginx Proxy Manager", detail: ":80 / :443, Let's Encrypt SSL" }],
       [
-        { label: "Applications", detail: "Portfolio, OpenWhisper, PolyTrack…" },
+        { label: "Applications", detail: "Portfolio, web services…" },
         { label: "Monitoring", detail: "Grafana, Uptime Kuma, Portainer" },
         { label: "Automation", detail: "n8n, Ntfy" },
       ],

@@ -15,12 +15,13 @@ export const isLocale = (value: string | undefined): value is Locale =>
 /** Cookie remembering an explicit language choice (footer switch). */
 export const LOCALE_COOKIE = "lang";
 
-export type Route = "home" | "projects" | "about" | "contact";
+export type Route = "home" | "projects" | "about" | "watch" | "contact";
 
 const ROUTES: Record<Route, Record<Locale, string>> = {
   home: { fr: "/", en: "/en" },
   projects: { fr: "/projets", en: "/en/projects" },
   about: { fr: "/a-propos", en: "/en/about" },
+  watch: { fr: "/veille", en: "/en/tech-watch" },
   contact: { fr: "/contact", en: "/en/contact" },
 };
 
@@ -40,7 +41,8 @@ export function publicPath(pathname: string): string {
   if (pathname.startsWith("/fr/")) return pathname.slice(3);
   return pathname
     .replace(/^\/en\/projets(?=\/|$)/, "/en/projects")
-    .replace(/^\/en\/a-propos(?=\/|$)/, "/en/about");
+    .replace(/^\/en\/a-propos(?=\/|$)/, "/en/about")
+    .replace(/^\/en\/veille(?=\/|$)/, "/en/tech-watch");
 }
 
 /** Language of a public pathname (/en…, everything else is French). */
@@ -81,7 +83,7 @@ export function internalPath(pathname: string): string {
     const rest = locale === "en" ? pathname.slice(3) : pathname;
     return `/${locale}${rest === "/" ? "" : rest}`;
   }
-  const internal = { home: "", projects: "/projets", about: "/a-propos", contact: "/contact" }[match.route];
+  const internal = { home: "", projects: "/projets", about: "/a-propos", watch: "/veille", contact: "/contact" }[match.route];
   return `/${locale}${internal}${match.slug ? `/${match.slug}` : ""}`;
 }
 

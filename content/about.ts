@@ -27,7 +27,7 @@ const fr: About = {
     {
       place: "Socacom — Saint-Martin-du-Vivier",
       role: "Apprenti technicien réseau & télécom",
-      text: "Téléphonie d'entreprise (Alcatel OXO Connect, Centrex UnyCX, SIP/VoIP, trunks SIP), infra réseau (switches Huawei, FortiGate, VLAN) et support SAV client. J'y ai aussi développé TéléDesk et DocsDesk, deux outils internes qui automatisent la saisie dans la GMAO.",
+      text: "Téléphonie d'entreprise (Alcatel OXO Connect, Centrex UnyCX, SIP/VoIP, trunks SIP), infra réseau (switches Huawei, FortiGate, VLAN) et support SAV client. J'y ai aussi développé TéléDesk, un outil interne qui automatise la saisie dans la GMAO.",
     },
     {
       place: "IRIS — Rouen",
@@ -76,9 +76,7 @@ const fr: About = {
   outro: [
     "Et quand un outil manque, je le développe : ",
     { slug: "teledesk", label: "TéléDesk" },
-    " et ",
-    { slug: "docsdesk", label: "DocsDesk" },
-    " sont nés sur le terrain. Pour la partie réseau et téléphonie, deux maquettes documentées : ",
+    " est né sur le terrain. Pour la partie réseau et téléphonie, deux maquettes documentées : ",
     { slug: "lab-telephonie-pme", label: "téléphonie PME" },
     " et ",
     { slug: "lab-reseau-pme", label: "réseau segmenté" },
@@ -96,7 +94,7 @@ const en: About = {
     {
       place: "Socacom — Saint-Martin-du-Vivier",
       role: "Apprentice network & telecom technician",
-      text: "Business telephony (Alcatel OXO Connect, UnyCX Centrex, SIP/VoIP, SIP trunks), network infrastructure (Huawei switches, FortiGate, VLANs) and customer support. I also built TéléDesk and DocsDesk there, two internal tools that automate data entry in the maintenance software.",
+      text: "Business telephony (Alcatel OXO Connect, UnyCX Centrex, SIP/VoIP, SIP trunks), network infrastructure (Huawei switches, FortiGate, VLANs) and customer support. I also built TéléDesk there, an internal tool that automates data entry in the maintenance software.",
     },
     {
       place: "IRIS — Rouen",
@@ -145,9 +143,7 @@ const en: About = {
   outro: [
     "And when a tool is missing, I build it: ",
     { slug: "teledesk", label: "TéléDesk" },
-    " and ",
-    { slug: "docsdesk", label: "DocsDesk" },
-    " were born in the field. For networking and telephony, two documented labs: ",
+    " was born in the field. For networking and telephony, two documented labs: ",
     { slug: "lab-telephonie-pme", label: "SMB telephony" },
     " and ",
     { slug: "lab-reseau-pme", label: "segmented network" },

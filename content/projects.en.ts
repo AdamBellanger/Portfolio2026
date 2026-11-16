@@ -23,7 +23,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     challenges:
       "Normalising very different sources (Alcatel EDN export, Unyc users, FTTH/FTTO links per carrier, NVR/DVR and cameras) into a single model; avoiding duplicates for customers already entered; making imports safe to replay with a Replace mode and a dry-run mode that writes nothing. On the distribution side, packaging a React interface and a Flask backend into a single Windows .exe that needs no installation.",
     result:
-      "A standalone executable used in-house, with automatic file-type detection, duplicate protection, equipment photo upload and per-customer CSV/JSON reports. It led to DocsDesk, a second tool on the same foundation that converts documents to PDF and files them in the customer record.",
+      "A standalone executable used in-house, with automatic file-type detection, duplicate protection, equipment photo upload and per-customer CSV/JSON reports.",
     highlights: [
       "4 import types: Alcatel-Lucent, Unyc/Centrex, fibre links, CCTV",
       "Dry-run and Replace modes for replayable imports",

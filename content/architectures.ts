@@ -46,7 +46,7 @@ export const architectures: Record<string, Architecture> = {
         },
       ],
       [
-        { label: "Applications", detail: "Portfolio, OpenWhisper, PolyTrack…" },
+        { label: "Applications", detail: "Portfolio, services web…" },
         { label: "Supervision", detail: "Grafana, Uptime Kuma, Portainer" },
         { label: "Automatisation", detail: "n8n, Ntfy" },
       ],

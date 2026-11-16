@@ -75,6 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     [href(lang, "home")]: t.nav.home,
     [href(lang, "projects")]: t.nav.projects,
     [href(lang, "about")]: t.nav.about,
+    [href(lang, "watch")]: t.nav.watch,
     [href(lang, "contact")]: t.nav.contact,
   };
   for (const project of getProjects(lang)) {
